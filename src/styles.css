@@ -1,0 +1,173 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* IREI Agenda — Design System
+ * Paleta institucional fixa. Use sempre tokens semânticos, nunca cores hardcoded.
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-dark: var(--primary-dark);
+  --color-primary-light: var(--primary-light);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-status-confirmed: var(--status-confirmed);
+  --color-status-no-contact: var(--status-no-contact);
+  --color-status-scheduled: var(--status-scheduled);
+  --color-status-no-show: var(--status-no-show);
+  --color-status-done: var(--status-done);
+  --color-status-skin: var(--status-skin);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+:root {
+  --radius: 0.875rem;
+
+  /* Surfaces */
+  --background: oklch(0.985 0.005 240);          /* #F5F7FA-ish */
+  --foreground: oklch(0.22 0.04 256);            /* deep navy text */
+  --card: oklch(1 0 0);                           /* #FFFFFF */
+  --card-foreground: oklch(0.22 0.04 256);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.04 256);
+
+  /* Brand — Azul Institucional #1E5AA8 */
+  --primary: oklch(0.51 0.14 258);
+  --primary-foreground: oklch(1 0 0);
+  --primary-dark: oklch(0.39 0.12 258);          /* #153E73 */
+  --primary-light: oklch(0.66 0.13 258);         /* #4A84D8 */
+
+  --secondary: oklch(0.96 0.01 250);
+  --secondary-foreground: oklch(0.22 0.04 256);
+  --muted: oklch(0.96 0.01 250);                  /* #F5F7FA */
+  --muted-foreground: oklch(0.52 0.02 256);      /* #6B7280 */
+  --accent: oklch(0.93 0.04 258);
+  --accent-foreground: oklch(0.39 0.12 258);
+
+  /* Status / utility */
+  --destructive: oklch(0.62 0.22 25);             /* #EF4444 */
+  --destructive-foreground: oklch(1 0 0);
+  --success: oklch(0.66 0.17 145);                /* #4CAF50 */
+  --success-foreground: oklch(1 0 0);
+  --warning: oklch(0.77 0.16 70);                 /* #F59E0B */
+  --warning-foreground: oklch(0.25 0.05 70);
+  --gold: oklch(0.84 0.14 90);                    /* #F2C94C */
+  --gold-foreground: oklch(0.3 0.07 80);
+
+  --status-confirmed: oklch(0.66 0.17 145);
+  --status-no-contact: oklch(0.62 0.22 25);
+  --status-scheduled: oklch(0.77 0.16 70);
+  --status-no-show: oklch(0.52 0.02 256);
+  --status-done: oklch(0.51 0.14 258);
+  --status-skin: oklch(0.66 0.13 258);
+
+  --border: oklch(0.91 0.01 250);
+  --input: oklch(0.91 0.01 250);
+  --ring: oklch(0.51 0.14 258);
+
+  /* Sidebar — institutional deep blue */
+  --sidebar: oklch(0.39 0.12 258);                /* #153E73 */
+  --sidebar-foreground: oklch(0.97 0.01 250);
+  --sidebar-primary: oklch(0.84 0.14 90);         /* gold accent */
+  --sidebar-primary-foreground: oklch(0.3 0.07 80);
+  --sidebar-accent: oklch(0.45 0.13 258);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(0.45 0.13 258 / 60%);
+  --sidebar-ring: oklch(0.84 0.14 90);
+
+  /* Gradients & shadows */
+  --gradient-brand: linear-gradient(135deg, var(--primary-dark), var(--primary-light));
+  --gradient-card: linear-gradient(180deg, oklch(1 0 0), oklch(0.98 0.01 250));
+  --shadow-soft: 0 1px 2px oklch(0.39 0.12 258 / 6%), 0 4px 12px oklch(0.39 0.12 258 / 6%);
+  --shadow-elevated: 0 8px 24px oklch(0.39 0.12 258 / 12%);
+}
+
+.dark {
+  --background: oklch(0.18 0.03 256);
+  --foreground: oklch(0.97 0.01 250);
+  --card: oklch(0.23 0.04 256);
+  --card-foreground: oklch(0.97 0.01 250);
+  --popover: oklch(0.23 0.04 256);
+  --popover-foreground: oklch(0.97 0.01 250);
+  --primary: oklch(0.66 0.13 258);
+  --primary-foreground: oklch(0.15 0.03 256);
+  --secondary: oklch(0.28 0.04 256);
+  --secondary-foreground: oklch(0.97 0.01 250);
+  --muted: oklch(0.28 0.04 256);
+  --muted-foreground: oklch(0.7 0.02 256);
+  --accent: oklch(0.32 0.06 258);
+  --accent-foreground: oklch(0.97 0.01 250);
+  --border: oklch(1 0 0 / 10%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.66 0.13 258);
+  --sidebar: oklch(0.15 0.03 256);
+  --sidebar-foreground: oklch(0.97 0.01 250);
+  --sidebar-accent: oklch(0.25 0.05 258);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(1 0 0 / 8%);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+  html, body { height: 100%; }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@utility brand-gradient {
+  background-image: var(--gradient-brand);
+}
+
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+
+@utility shadow-elevated {
+  box-shadow: var(--shadow-elevated);
+}

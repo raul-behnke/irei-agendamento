@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /$
+Allow: /login
+Disallow: /dashboard
+Disallow: /agenda
+Disallow: /pacientes
+Disallow: /procedimentos
+Disallow: /relatorios
+
+Sitemap: https://irei.benkhub.com.br/sitemap.xml
